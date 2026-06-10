@@ -1,0 +1,135 @@
+{
+  "taskId": "be7090fe-c878-4ae2-b6b0-fde8d6126ff4",
+  "runId": "a224c657",
+  "role": "implementer",
+  "taskType": "implementation",
+  "objective": "Add input validation to the signup form\n\nFollow this plan:\n- [t1] Implement core change: Add input validation to the signup form\n- [t2] Add tests: Cover the new behavior",
+  "repoContext": "Working directory: social-media-agent\nTop-level entries: .claude, .orchestrator, orchestrator.config.json",
+  "constraints": [
+    "Never print or log API keys or secrets.",
+    "Do not modify .env files or anything in .orchestrator/.",
+    "Prefer minimal, reviewable changes."
+  ],
+  "acceptanceCriteria": [
+    "Behavior implemented",
+    "Tests pass"
+  ],
+  "allowedFiles": [],
+  "forbiddenFiles": [
+    ".env",
+    ".orchestrator/**"
+  ],
+  "currentDiff": "",
+  "previousAgentOutputs": [
+    {
+      "provider": "claude_code_cli",
+      "role": "planner",
+      "summary": "[mock:claude_code_cli] planner completed for objective: Add input validation to the signup form",
+      "excerpt": "Mock response from claude_code_cli.\n\n```json\n{\n  \"summary\": \"[mock:claude_code_cli] planner completed for objective: Add input validation to the signup form\",\n  \"risks\": [],\n  \"questions\": [],\n  \"plan\": {\n    \"tasks\": [\n      {\n        \"id\": \"t1\",\n        \"title\": \"Implement core change\",\n        \"description\": \"Add input validation to the signup form\",\n        \"files\": []\n      },\n      {\n        \"id\": \"t2\",\n        \"title\": \"Add tests\",\n        \"description\": \"Cover the new behavior\",\n        \"files\": []\n      }\n    ]\n  },\n  \"acceptanceCriteria\": [\n    \"Behavior implemented\",\n    \"Tests pass\"\n  ]\n}\n```\n"
+    },
+    {
+      "provider": "claude_code_cli",
+      "role": "researcher",
+      "summary": "[mock:claude_code_cli] researcher completed for objective: Research context that would help implement: Add input validation to the signup form",
+      "excerpt": "Mock response from claude_code_cli.\n\n```json\n{\n  \"summary\": \"[mock:claude_code_cli] researcher completed for objective: Research context that would help implement: Add input validation to the signup form\",\n  \"risks\": [],\n  \"questions\": []\n}\n```\n"
+    }
+  ],
+  "expectedOutputSchema": {
+    "type": "object",
+    "required": [
+      "summary"
+    ],
+    "properties": {
+      "summary": {
+        "type": "string",
+        "description": "What you did / found, 1-3 paragraphs"
+      },
+      "changedFiles": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "commandsRun": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "testsRun": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "testResults": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "passed": {
+              "type": "boolean"
+            },
+            "details": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "risks": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "questions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Open questions for a human"
+      },
+      "blockers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Review only: issues that MUST be fixed before merge"
+      },
+      "plan": {
+        "type": "object",
+        "description": "Planner only: the task breakdown",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "files": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "needsFileEdits": true,
+  "needsWebResearch": false
+}

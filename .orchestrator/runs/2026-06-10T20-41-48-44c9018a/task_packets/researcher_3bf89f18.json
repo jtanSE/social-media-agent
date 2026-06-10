@@ -1,0 +1,126 @@
+{
+  "taskId": "3bf89f18-f366-4ffb-8d99-bd5e8836fda7",
+  "runId": "44c9018a",
+  "role": "researcher",
+  "taskType": "research",
+  "objective": "Research context that would help implement: Add a /health endpoint that returns version and uptime",
+  "repoContext": "Working directory: social-media-agent\nTop-level entries: .claude, .orchestrator, orchestrator.config.json",
+  "constraints": [
+    "Never print or log API keys or secrets.",
+    "Do not modify .env files or anything in .orchestrator/.",
+    "Prefer minimal, reviewable changes."
+  ],
+  "acceptanceCriteria": [],
+  "allowedFiles": [],
+  "forbiddenFiles": [
+    ".env",
+    ".orchestrator/**"
+  ],
+  "currentDiff": "",
+  "previousAgentOutputs": [
+    {
+      "provider": "claude_code_cli",
+      "role": "planner",
+      "summary": "Explored the repo: it contains only orchestrator scaffolding (.claude, .orchestrator, orchestrator.config.json) — no application code, no package.json, not a git repo. Therefore the plan scaffolds a minimal zero-dependency Node.js HTTP service and adds a /health endpoint returning status, version (from package.json), and uptime (process.uptime()), plus a stdlib smoke test and README docs.",
+      "excerpt": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"api_error_status\":null,\"duration_ms\":60423,\"duration_api_ms\":62006,\"ttft_ms\":5787,\"ttft_stream_ms\":3370,\"time_to_request_ms\":219,\"num_turns\":4,\"result\":\"## Planning notes\\n\\n**Key discovery:** this repo contains **no application code at all** — only orchestrator scaffolding (`.claude/agents/`, `.orchestrator/runs/`, `orchestrator.config.json`). There is no `package.json`, no server, no source directory, and it is **not a git repository**. So \\\"add a /health endpoint\\\" actually means **scaffold a minimal HTTP service first**, then add the endpoint to it.\\n\\n### Approach (recommended)\\nUse a **zero-dependency Node.js service** (`node:http`) so the change stays minimal and reviewable — no lockfile, no `node_modules`, no install step:\\n\\n- **version** → read from the new `package.json` `version` field (single source of truth).\\n- **uptime** → `process.uptime()` (seconds since process start).\\n- Response shape: `{ \\\"status\\\": \\\"ok\\\", \\\"version\\\": \\\"<semver>\\\", \\\"uptime\\\": <number> }` with `Content-Type: application/json`.\\n- Port from `process.env.PORT` with a default (e.g. 3000); never echo env vars or secrets in the response or logs.\\n\\n### Risks & unknowns\\n1. **Stack is unconfirmed.** The repo name suggests a \\\"social-media-agent\\\" but no language has been committed to. I default to Node stdlib for minimal footprint; if the team intends Python (FastAPI/Flask) or TypeScript, the implementer should pivot before writing code.\\n2. **Not a git repo** — changes can't be diffed/reviewed via branches. Consider `git init` as a separate, human-approved step.\\n3. **`testCommand` is the string `\\\"null\\\"`** in `orchestrator.config.json`, so the orchestrator won't run tests automatically — verification must be runnable manually (documented curl/test command).\\n4. **Secret leakage** — a health endpoint must never serialize `process.env` or config; the reviewer should explicitly check this.\\n5. **Port conflicts** on the dev machine — endpoint must support `PORT` override and the smoke test should bind an ephemeral port (port 0).\\n\\n```json\\n{\\n  \\\"summary\\\": \\\"Explored the repo: it contains only orchestrator scaffolding (.claude, .orchestrator, orchestrator.config.json) — no application code, no package.json, not a git repo. Therefore the plan scaffolds a minimal zero-dependency Node.js HTTP service and adds a /health endpoint returning status, version (from package.json), and uptime (process.uptime()), plus a stdlib smoke test and README docs.\\\",\\n  \\\"risks\\\": [\\n    \\\"Stack is unconfirmed — no existing code commits the project to Node; if the intended stack is Python/TypeScript the scaffold choice should be revisited before implementation.\\\",\\n    \\\"Working directory is not a git repository, so changes cannot be branch-diffed or easily reverted; initializing git is recommended but is a separate human decision.\\\",\\n    \\\"orchestrator.config.json has testCommand set to the string \\\\\\\"null\\\\\\\", so tests will not run automatically — verification depends on the documented manual commands being executed.\\\",\\n    \\\"Health endpoints are a common secret-leak vector — implementer must not serialize process.env, config objects, or API keys into the response or logs.\\\",\\n    \\\"Hardcoded port could conflict with other local services — must honor PORT env var and the smoke test must use an ephemeral port (listen on 0).\\\"\\n  ],\\n  \\\"questions\\\": [\\n    \\\"Is a zero-dependency Node.js (node:http) service acceptable, or is the intended stack Python/TypeScript/a specific framework?\\\",\\n    \\\"Should the version come from package.json (proposed) or from another source such as a VERSION file or git tag?\\\",\\n    \\\"Should the repo be initialized as a git repository so this change can be reviewed as a diff?\\\"\\n  ],\\n  \\\"plan\\\": {\\n    \\\"tasks\\\": [\\n      {\\n        \\\"id\\\": \\\"t1\\\",\\n        \\\"title\\\": \\\"Scaffold minimal Node.js project manifest\\\",\\n        \\\"description\\\": \\\"Create package.json with name (social-media-agent), version 0.1.0, type: module, main/start script pointing at src/server.js, and engines.node >= 18. No dependencies. This file is also the single source of truth for the version reported by /health.\\\",\\n        \\\"files\\\": [\\\"package.json\\\"]\\n      },\\n      {\\n        \\\"id\\\": \\\"t2\\\",\\n        \\\"title\\\": \\\"Create HTTP server entrypoint with /health endpoint\\\",\\n        \\\"description\\\": \\\"Create src/server.js using node:http only. GET /health returns 200 with JSON { status: 'ok', version, uptime } where version is read from package.json and uptime is process.uptime() in seconds. All other paths return 404 JSON. Listen on process.env.PORT || 3000; export the server/createServer factory so tests can bind port 0. Must not log or serialize env vars, API keys, or request bodies.\\\",\\n        \\\"files\\\": [\\\"src/server.js\\\"]\\n      },\\n      {\\n        \\\"id\\\": \\\"t3\\\",\\n        \\\"title\\\": \\\"Add smoke test for /health\\\",\\n        \\\"description\\\": \\\"Create test/health.test.js using node:test and node:assert (no deps). Start the server on an ephemeral port (listen 0), GET /health, assert: status 200, content-type application/json, body.status === 'ok', body.version matches package.json version, typeof body.uptime === 'number' and >= 0. Also assert an unknown path returns 404. Wire 'npm test' to 'node --test' in package.json.\\\",\\n        \\\"files\\\": [\\\"test/health.test.js\\\", \\\"package.json\\\"]\\n      },\\n      {\\n        \\\"id\\\": \\\"t4\\\",\\n        \\\"title\\\": \\\"Document run and verification steps\\\",\\n        \\\"description\\\": \\\"Create README.md (or extend if one appears) with: how to start the server (npm start / node src/server.js), PORT override, example 'curl http://localhost:3000/health' with sample response, and how to run tests (npm test). Keep it short — this doubles as the manual verification script since the orchestrator has no testCommand.\\\",\\n        \\\"files\\\": [\\\"README.md\\\"]\\n      }\\n    ]\\n  },\\n  \\\"acceptanceCriteria\\\": [\\n    \\\"GET /health returns HTTP 200 wi"
+    }
+  ],
+  "expectedOutputSchema": {
+    "type": "object",
+    "required": [
+      "summary"
+    ],
+    "properties": {
+      "summary": {
+        "type": "string",
+        "description": "What you did / found, 1-3 paragraphs"
+      },
+      "changedFiles": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "commandsRun": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "testsRun": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "testResults": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "passed": {
+              "type": "boolean"
+            },
+            "details": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "risks": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "questions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Open questions for a human"
+      },
+      "blockers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Review only: issues that MUST be fixed before merge"
+      },
+      "plan": {
+        "type": "object",
+        "description": "Planner only: the task breakdown",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "files": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "needsFileEdits": false,
+  "needsWebResearch": true
+}

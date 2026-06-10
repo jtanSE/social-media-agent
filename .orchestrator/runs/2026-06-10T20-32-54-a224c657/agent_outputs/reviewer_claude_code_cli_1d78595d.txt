@@ -1,0 +1,11 @@
+Mock response from claude_code_cli.
+
+```json
+{
+  "summary": "[mock:claude_code_cli] reviewer completed for objective: Review the changes made for: Add input validation to the signup form",
+  "risks": [],
+  "questions": [],
+  "blockers": [],
+  "verdict": "approve"
+}
+```

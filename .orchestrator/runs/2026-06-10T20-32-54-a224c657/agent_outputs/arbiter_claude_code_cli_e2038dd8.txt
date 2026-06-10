@@ -1,0 +1,10 @@
+Mock response from claude_code_cli.
+
+```json
+{
+  "summary": "[mock:claude_code_cli] arbiter completed for objective: Produce the final judgment for the original objective: Add input validation to the signup form",
+  "risks": [],
+  "questions": [],
+  "verdict": "ship"
+}
+```

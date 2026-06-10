@@ -1,0 +1,76 @@
+{
+  "defaultProfile": "balanced",
+  "maxReviewCycles": 2,
+  "testCommand": "null",
+  "runsDir": ".orchestrator/runs",
+  "mockMode": false,
+  "profiles": {
+    "max_quality": {
+      "planner": "claude_code_cli",
+      "implementer": "claude_code_cli",
+      "reviewers": [
+        "codex_cli",
+        "gemini_cli"
+      ],
+      "researcher": "gemini_cli"
+    },
+    "balanced": {
+      "planner": "claude_code_cli",
+      "implementer": "codex_cli",
+      "reviewers": [
+        "claude_code_cli"
+      ],
+      "researcher": "gemini_cli"
+    },
+    "economy": {
+      "planner": "openai_api",
+      "implementer": "codex_cli",
+      "reviewers": [
+        "claude_code_cli"
+      ],
+      "researcher": "gemini_cli"
+    }
+  },
+  "providers": {
+    "claude_code_cli": {
+      "enabled": true,
+      "authMode": "subscription_cli",
+      "command": "claude",
+      "defaultArgs": [
+        "-p",
+        "--output-format",
+        "json"
+      ],
+      "allowFileEdits": false
+    },
+    "codex_cli": {
+      "enabled": true,
+      "authMode": "subscription_cli",
+      "command": "codex",
+      "defaultArgs": [
+        "exec",
+        "--json",
+        "--sandbox",
+        "workspace-write"
+      ],
+      "allowFileEdits": false
+    },
+    "openai_api": {
+      "enabled": false,
+      "authMode": "api_key",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "model": "gpt-5.5"
+    },
+    "gemini_cli": {
+      "enabled": false,
+      "authMode": "subscription_cli_or_api_key",
+      "command": "gemini"
+    },
+    "gemini_api": {
+      "enabled": false,
+      "authMode": "api_key",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "model": "gemini-3.5-pro"
+    }
+  }
+}

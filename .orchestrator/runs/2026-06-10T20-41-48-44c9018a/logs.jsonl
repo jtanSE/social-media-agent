@@ -1,0 +1,35 @@
+{"ts":"2026-06-10T20:41:50.179Z","event":"availability","provider":"claude_code_cli","available":true,"reason":"'claude --version' ok"}
+{"ts":"2026-06-10T20:41:50.813Z","event":"availability","provider":"codex_cli","available":true,"reason":"'codex --version' ok"}
+{"ts":"2026-06-10T20:41:50.814Z","event":"availability","provider":"openai_api","available":false,"reason":"disabled in config"}
+{"ts":"2026-06-10T20:41:50.815Z","event":"availability","provider":"gemini_cli","available":false,"reason":"disabled in config"}
+{"ts":"2026-06-10T20:41:50.815Z","event":"availability","provider":"gemini_api","available":false,"reason":"disabled in config"}
+{"ts":"2026-06-10T20:41:50.816Z","event":"routing","role":"planner","provider":"claude_code_cli","reason":"explicitly configured for role \"planner\""}
+{"ts":"2026-06-10T20:41:50.818Z","event":"task_start","provider":"claude_code_cli","role":"planner","taskId":"9a15fafa-f2e3-4114-9b2d-5d2c527cc195"}
+{"ts":"2026-06-10T20:41:50.819Z","event":"exec_command","provider":"claude_code_cli","command":"claude","args":["-p","--output-format","json"]}
+{"ts":"2026-06-10T20:43:06.990Z","event":"task_end","provider":"claude_code_cli","role":"planner","taskId":"9a15fafa-f2e3-4114-9b2d-5d2c527cc195","status":"success","durationMs":76172,"error":null}
+{"ts":"2026-06-10T20:43:06.992Z","event":"routing","role":"researcher","provider":"claude_code_cli","reason":"preferred \"gemini_cli\" unavailable; routed by capability matrix (score 7)"}
+{"ts":"2026-06-10T20:43:06.993Z","event":"task_start","provider":"claude_code_cli","role":"researcher","taskId":"3bf89f18-f366-4ffb-8d99-bd5e8836fda7"}
+{"ts":"2026-06-10T20:43:06.994Z","event":"exec_command","provider":"claude_code_cli","command":"claude","args":["-p","--output-format","json"]}
+{"ts":"2026-06-10T20:45:20.390Z","event":"task_end","provider":"claude_code_cli","role":"researcher","taskId":"3bf89f18-f366-4ffb-8d99-bd5e8836fda7","status":"success","durationMs":133397,"error":null}
+{"ts":"2026-06-10T20:45:20.391Z","event":"routing","role":"implementer","provider":"codex_cli","reason":"explicitly configured for role \"implementer\""}
+{"ts":"2026-06-10T20:45:20.392Z","event":"task_start","provider":"codex_cli","role":"implementer","taskId":"e602a6dc-e600-4769-8f32-0d55cf68bbc2"}
+{"ts":"2026-06-10T20:45:20.392Z","event":"exec_command","provider":"codex_cli","command":"codex","args":["exec","--json","--sandbox","read-only","-"]}
+{"ts":"2026-06-10T20:45:21.022Z","event":"task_end","provider":"codex_cli","role":"implementer","taskId":"e602a6dc-e600-4769-8f32-0d55cf68bbc2","status":"partial","durationMs":630,"error":null}
+{"ts":"2026-06-10T20:45:21.148Z","event":"task_start","provider":"claude_code_cli","role":"reviewer","taskId":"7ba7d0ae-b1b1-4026-b5f0-b509938b1458"}
+{"ts":"2026-06-10T20:45:21.148Z","event":"exec_command","provider":"claude_code_cli","command":"claude","args":["-p","--output-format","json"]}
+{"ts":"2026-06-10T20:46:17.855Z","event":"task_end","provider":"claude_code_cli","role":"reviewer","taskId":"7ba7d0ae-b1b1-4026-b5f0-b509938b1458","status":"success","durationMs":56707,"error":null}
+{"ts":"2026-06-10T20:46:17.857Z","event":"routing","role":"implementer","provider":"codex_cli","reason":"explicitly configured for role \"implementer\""}
+{"ts":"2026-06-10T20:46:17.875Z","event":"task_start","provider":"codex_cli","role":"implementer","taskId":"5ad49a45-7eab-43e3-9800-1bd77ade3f70"}
+{"ts":"2026-06-10T20:46:17.875Z","event":"exec_command","provider":"codex_cli","command":"codex","args":["exec","--json","--sandbox","read-only","-"]}
+{"ts":"2026-06-10T20:46:18.644Z","event":"task_end","provider":"codex_cli","role":"implementer","taskId":"5ad49a45-7eab-43e3-9800-1bd77ade3f70","status":"partial","durationMs":769,"error":null}
+{"ts":"2026-06-10T20:46:18.813Z","event":"task_start","provider":"claude_code_cli","role":"reviewer","taskId":"f0f264a2-9be1-43de-ac6c-fd069f7b5b14"}
+{"ts":"2026-06-10T20:46:18.814Z","event":"exec_command","provider":"claude_code_cli","command":"claude","args":["-p","--output-format","json"]}
+{"ts":"2026-06-10T20:47:06.219Z","event":"task_end","provider":"claude_code_cli","role":"reviewer","taskId":"f0f264a2-9be1-43de-ac6c-fd069f7b5b14","status":"success","durationMs":47406,"error":null}
+{"ts":"2026-06-10T20:47:06.220Z","event":"max_cycles_reached","cycle":2,"openBlockers":2}
+{"ts":"2026-06-10T20:47:06.221Z","event":"verifier_start","command":"null"}
+{"ts":"2026-06-10T20:47:06.285Z","event":"verifier_end","command":"null","exitCode":1,"passed":false}
+{"ts":"2026-06-10T20:47:06.285Z","event":"routing","role":"arbiter","provider":"claude_code_cli","reason":"explicitly configured for role \"arbiter\""}
+{"ts":"2026-06-10T20:47:06.287Z","event":"task_start","provider":"claude_code_cli","role":"arbiter","taskId":"c7662d79-01d9-493e-9f14-a3e4aa892020"}
+{"ts":"2026-06-10T20:47:06.287Z","event":"exec_command","provider":"claude_code_cli","command":"claude","args":["-p","--output-format","json"]}
+{"ts":"2026-06-10T20:47:57.384Z","event":"task_end","provider":"claude_code_cli","role":"arbiter","taskId":"c7662d79-01d9-493e-9f14-a3e4aa892020","status":"success","durationMs":51097,"error":null}
+{"ts":"2026-06-10T20:47:57.388Z","event":"run_complete","reportPath":"C:\\Users\\tanj13\\Documents\\Projects\\social-media-agent\\.orchestrator\\runs\\2026-06-10T20-41-48-44c9018a\\final_report.md"}
