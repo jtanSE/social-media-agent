@@ -1,0 +1,144 @@
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..a6d9eb4
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,10 @@
++{
++  "name": "social-media-agent",
++  "version": "0.1.0",
++  "type": "module",
++  "private": true,
++  "scripts": {
++    "start": "node src/index.js",
++    "test": "node --test"
++  }
++}
+diff --git a/src/index.js b/src/index.js
+new file mode 100644
+index 0000000..eab3917
+--- /dev/null
++++ b/src/index.js
+@@ -0,0 +1,10 @@
++import { createServer } from './server.js';
++
++const port = Number(process.env.PORT) || 3000;
++const server = createServer();
++
++server.listen(port, () => {
++  const address = server.address();
++  const boundPort = typeof address === 'object' && address ? address.port : port;
++  console.log(`Server listening on port ${boundPort}`);
++});
+diff --git a/src/server.js b/src/server.js
+new file mode 100644
+index 0000000..b8fe0b2
+--- /dev/null
++++ b/src/server.js
+@@ -0,0 +1,38 @@
++import { createServer as createHttpServer } from 'node:http';
++import { createRequire } from 'node:module';
++
++const require = createRequire(import.meta.url);
++const { version } = require('../package.json');
++
++export function createServer({ getUptime = () => process.uptime() } = {}) {
++  return createHttpServer((req, res) => {
++    const url = new URL(req.url ?? '/', 'http://localhost');
++
++    if (url.pathname === '/health') {
++      if (req.method !== 'GET') {
++        sendJson(res, 405, { error: 'Method Not Allowed' }, { Allow: 'GET' });
++        return;
++      }
++
++      sendJson(
++        res,
++        200,
++        {
++          status: 'ok',
++          version,
++          uptime: getUptime()
++        },
++        { 'Cache-Control': 'no-store' }
++      );
++      return;
++    }
++
++    sendJson(res, 404, { error: 'Not Found' });
++  });
++}
++
++function sendJson(res, statusCode, payload, headers = {}) {
++  const body = JSON.stringify(payload);
++  res.writeHead(statusCode, {
++    'Content-Type': 'application/json; charset=utf-8',
++    'Content-Length': Buffer.byteLength(body),
++    ...headers
++  });
++  res.end(body);
++}
+diff --git a/test/health.test.js b/test/health.test.js
+new file mode 100644
+index 0000000..f1cb1ce
+--- /dev/null
++++ b/test/health.test.js
+@@ -0,0 +1,54 @@
++import assert from 'node:assert/strict';
++import { after, test } from 'node:test';
++import { createRequire } from 'node:module';
++import { createServer } from '../src/server.js';
++
++const require = createRequire(import.meta.url);
++const { version } = require('../package.json');
++
++let server;
++
++after(async () => {
++  if (server?.listening) {
++    await closeServer(server);
++  }
++});
++
++test('GET /health returns version and uptime', async () => {
++  server = createServer();
++  const port = await listen(server);
++
++  const firstResponse = await fetch(`http://127.0.0.1:${port}/health`);
++  assert.equal(firstResponse.status, 200);
++  assert.match(firstResponse.headers.get('content-type') ?? '', /^application\/json/);
++  assert.equal(firstResponse.headers.get('cache-control'), 'no-store');
++
++  const firstBody = await firstResponse.json();
++  assert.equal(firstBody.status, 'ok');
++  assert.equal(firstBody.version, version);
++  assert.equal(typeof firstBody.uptime, 'number');
++  assert.ok(firstBody.uptime >= 0);
++
++  await new Promise((resolve) => setTimeout(resolve, 20));
++
++  const secondResponse = await fetch(`http://127.0.0.1:${port}/health`);
++  const secondBody = await secondResponse.json();
++  assert.ok(secondBody.uptime > firstBody.uptime);
++});
++
++test('unknown routes return 404', async () => {
++  const response = await fetch(`http://127.0.0.1:${server.address().port}/missing`);
++  assert.equal(response.status, 404);
++});
++
++function listen(targetServer) {
++  return new Promise((resolve, reject) => {
++    targetServer.once('error', reject);
++    targetServer.listen(0, '127.0.0.1', () => {
++      targetServer.off('error', reject);
++      resolve(targetServer.address().port);
++    });
++  });
++}
++
++function closeServer(targetServer) {
++  return new Promise((resolve, reject) => {
++    targetServer.close((error) => (error ? reject(error) : resolve()));
++  });
++}

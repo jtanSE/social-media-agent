@@ -1,0 +1,16 @@
+{"ts":"2026-06-10T21:32:50.763Z","event":"availability","provider":"claude_code_cli","available":true,"reason":"'claude --version' ok"}
+{"ts":"2026-06-10T21:32:52.009Z","event":"availability","provider":"codex_cli","available":true,"reason":"'codex --version' ok"}
+{"ts":"2026-06-10T21:32:52.010Z","event":"availability","provider":"openai_api","available":false,"reason":"disabled in config"}
+{"ts":"2026-06-10T21:32:52.011Z","event":"availability","provider":"gemini_cli","available":false,"reason":"disabled in config"}
+{"ts":"2026-06-10T21:32:52.012Z","event":"availability","provider":"gemini_api","available":false,"reason":"disabled in config"}
+{"ts":"2026-06-10T21:32:52.014Z","event":"routing","role":"planner","provider":"claude_code_cli","reason":"explicitly configured for role \"planner\""}
+{"ts":"2026-06-10T21:32:52.018Z","event":"task_start","provider":"claude_code_cli","role":"planner","taskId":"721e470f-6c26-4f9c-bd62-618533563e8e"}
+{"ts":"2026-06-10T21:32:52.019Z","event":"exec_command","provider":"claude_code_cli","command":"claude","args":["-p","--output-format","json"]}
+{"ts":"2026-06-10T21:34:22.083Z","event":"task_end","provider":"claude_code_cli","role":"planner","taskId":"721e470f-6c26-4f9c-bd62-618533563e8e","status":"success","durationMs":90065,"error":null}
+{"ts":"2026-06-10T21:34:22.094Z","event":"routing","role":"researcher","provider":"claude_code_cli","reason":"preferred \"gemini_cli\" unavailable; routed by capability matrix (score 7)"}
+{"ts":"2026-06-10T21:34:22.117Z","event":"task_start","provider":"claude_code_cli","role":"researcher","taskId":"ce6bbd80-0036-448b-9515-92a6a69ec31f"}
+{"ts":"2026-06-10T21:34:22.118Z","event":"exec_command","provider":"claude_code_cli","command":"claude","args":["-p","--output-format","json"]}
+{"ts":"2026-06-10T21:37:17.078Z","event":"task_end","provider":"claude_code_cli","role":"researcher","taskId":"ce6bbd80-0036-448b-9515-92a6a69ec31f","status":"success","durationMs":174961,"error":null}
+{"ts":"2026-06-10T21:37:17.081Z","event":"routing","role":"implementer","provider":"codex_cli","reason":"explicitly configured for role \"implementer\""}
+{"ts":"2026-06-10T21:37:17.101Z","event":"task_start","provider":"codex_cli","role":"implementer","taskId":"9f2ae3df-7859-41a0-b9da-9c70fda91813"}
+{"ts":"2026-06-10T21:37:17.103Z","event":"exec_command","provider":"codex_cli","command":"codex","args":["exec","--json","--sandbox","workspace-write","-"]}

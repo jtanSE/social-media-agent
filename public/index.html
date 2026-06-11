@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Social Media Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Student creator dashboard</p>
+        <h1>Social Media Agent</h1>
+      </div>
+      <button id="refreshButton" type="button">Refresh</button>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Dashboard summary">
+        <article>
+          <span id="openTodos">0</span>
+          <p>Open tasks</p>
+        </article>
+        <article>
+          <span id="scheduledPosts">0</span>
+          <p>Scheduled posts</p>
+        </article>
+        <article>
+          <span id="readyIdeas">0</span>
+          <p>Ready ideas</p>
+        </article>
+        <article>
+          <span id="activeDeals">0</span>
+          <p>UGC pipeline</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>To-dos</h2>
+            <span id="todoCount"></span>
+          </div>
+          <form id="todoForm" class="compact-form">
+            <input name="title" placeholder="Task" required>
+            <input name="dueDate" type="date" required>
+            <select name="priority">
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+            <input name="category" placeholder="Category">
+            <button type="submit">Add</button>
+          </form>
+          <div id="todoList" class="stack"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-heading">
+            <h2>Timeline</h2>
+            <span>Schedule</span>
+          </div>
+          <form id="postForm" class="compact-form post-form">
+            <input name="title" placeholder="Post title" required>
+            <input name="scheduledDate" type="date" required>
+            <select name="contentType">
+              <option>Gym</option>
+              <option>Travel</option>
+              <option>Daily</option>
+              <option>Edit</option>
+              <option>UGC</option>
+            </select>
+            <select name="status">
+              <option>Idea</option>
+              <option>Filming</option>
+              <option>Editing</option>
+              <option>Scheduled</option>
+              <option>Posted</option>
+            </select>
+            <button type="submit">Plan</button>
+          </form>
+          <div id="timeline" class="timeline"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Idea Board</h2>
+            <span>Hooks</span>
+          </div>
+          <form id="ideaForm" class="compact-form">
+            <input name="title" placeholder="Idea" required>
+            <input name="category" placeholder="Gym, travel, daily">
+            <input name="hook" placeholder="Hook or angle">
+            <button type="submit">Save</button>
+          </form>
+          <div id="ideaList" class="stack"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Platform Needs</h2>
+            <span>Cross-posting</span>
+          </div>
+          <div id="platformNeeds" class="stack"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-heading">
+            <h2>Growth Tracker</h2>
+            <span>Manual snapshots</span>
+          </div>
+          <form id="metricForm" class="compact-form metrics-form">
+            <select name="platform" id="metricPlatform"></select>
+            <input name="date" type="date" required>
+            <input name="followers" type="number" min="0" placeholder="Followers" required>
+            <input name="views" type="number" min="0" placeholder="Views" required>
+            <input name="likes" type="number" min="0" placeholder="Likes" required>
+            <button type="submit">Track</button>
+          </form>
+          <div id="metricsList" class="metrics-grid"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>UGC Deals</h2>
+            <span>Pipeline</span>
+          </div>
+          <form id="ugcForm" class="compact-form">
+            <input name="brand" placeholder="Brand" required>
+            <input name="deliverable" placeholder="Deliverable" required>
+            <select name="status">
+              <option>Outreach</option>
+              <option>Negotiating</option>
+              <option>Filming</option>
+              <option>Delivered</option>
+              <option>Paid</option>
+            </select>
+            <input name="deadline" type="date">
+            <input name="rate" placeholder="Rate">
+            <button type="submit">Add</button>
+          </form>
+          <div id="ugcList" class="stack"></div>
+        </article>
+      </section>
+    </main>
+
+    <template id="emptyTemplate">
+      <p class="empty">Nothing here yet.</p>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

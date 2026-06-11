@@ -1,0 +1,10 @@
+{
+  "name": "social-media-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/health.test.js && node test/store.test.js && node test/dashboard.test.js"
+  }
+}
