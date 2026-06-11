@@ -1,3 +1,0 @@
-# Original prompt
-
-Take a look at this codebase. We are now trying to create a social media agent that will be some sort of dashboard with to-do's, a timeline/schedule, and ideas for content. my friend and i are students in college and don't have crazy amounts of time but want to build a social media following by creating content whether it be gym content or travelling or daily activities or edits or anything like that. we also will add in UGC into this as well. help us create a clean dashboard with these things plus anything else that may be useful to us, like what platforms need posting and how we might be able to keep track of our followings, views, etc

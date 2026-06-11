@@ -1,9 +1,0 @@
-Mock response from claude_code_cli.
-
-```json
-{
-  "summary": "[mock:claude_code_cli] researcher completed for objective: Research context that would help implement: Add input validation to the signup form",
-  "risks": [],
-  "questions": []
-}
-```
