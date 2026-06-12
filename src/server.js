@@ -58,6 +58,32 @@ export function createServer({
       return;
     }
 
+    if (url.pathname === '/api/summary') {
+      handleAsync(req, res, async () => {
+        if (req.method !== 'GET') {
+          sendJson(res, 405, { error: 'Method Not Allowed' }, { Allow: 'GET' });
+          return;
+        }
+
+        const data = await store.read();
+        sendJson(
+          res,
+          200,
+          {
+            version,
+            counts: {
+              todos: data.todos.length,
+              ideas: data.ideas.length,
+              posts: data.posts.length,
+              ugcDeals: data.ugcDeals.length
+            }
+          },
+          { 'Cache-Control': 'no-store' }
+        );
+      });
+      return;
+    }
+
     if (url.pathname.startsWith('/api/')) {
       handleAsync(req, res, () => handleApi(req, res, url, store));
       return;
